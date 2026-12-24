@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cook.username }} | Restaurant Kitchen Service{% endblock %}
+
+{% block content %}
+  <div class="card content-card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div>
+        <h1 class="h3 fw-bold mb-1">
+          {{ cook.first_name }} {{ cook.last_name }}
+          <span class="text-muted fw-normal fs-5">(@{{ cook.username }})</span>
+        </h1>
+        <p class="text-muted mb-2">{{ cook.email|default:"No email set" }}</p>
+        <span class="badge bg-light text-dark border">
+          Experience: {{ cook.years_of_experience }} years
+        </span>
+      </div>
+      <div class="d-flex gap-2">
+        <a
+          href="{% url 'kitchen:cook-update' pk=cook.id %}"
+          class="btn btn-outline-primary btn-sm"
+        >
+          Update experience
+        </a>
+        <a
+          href="{% url 'kitchen:cook-delete' pk=cook.id %}"
+          class="btn btn-outline-danger btn-sm"
+        >
+          Delete
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card content-card p-4">
+    <h2 class="h5 fw-bold mb-3">Dishes Prepared by {{ cook.username }}</h2>
+    {% if cook.dishes.all %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Dish</th>
+              <th>Type</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for dish in cook.dishes.all %}
+              <tr>
+                <td>
+                  <a
+                    href="{% url 'kitchen:dish-detail' pk=dish.id %}"
+                    class="fw-medium text-decoration-none"
+                  >
+                    {{ dish.name }}
+                  </a>
+                </td>
+                <td>{{ dish.dish_type.name }}</td>
+                <td>${{ dish.price }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">No dishes assigned yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}
