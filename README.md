@@ -27,7 +27,7 @@ A Django web application for managing restaurant dish categories, dishes, and co
 1. Clone the repository and enter the project directory:
 
 ```bash
-git clone [https://github.com/sidornazik/restaurant-kitchen-service.git](https://github.com/sidornazik/restaurant-kitchen-service.git)
+git clone https://github.com/sidornazik/restaurant-kitchen-service.git
 cd restaurant-kitchen-service
 ```
 
