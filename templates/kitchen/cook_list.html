@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Cooks | Restaurant Kitchen Service{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 fw-bold mb-0">Cooks</h1>
+    <a href="{% url 'kitchen:cook-create' %}" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>Add Cook
+    </a>
+  </div>
+
+  <div class="card content-card p-4">
+    {% include "includes/search_form.html" %}
+    {% if cook_list %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>First name</th>
+              <th>Last name</th>
+              <th>Experience</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cook in cook_list %}
+              <tr>
+                <td>{{ cook.id }}</td>
+                <td>
+                  <a
+                    href="{% url 'kitchen:cook-detail' pk=cook.id %}"
+                    class="fw-medium text-decoration-none"
+                  >
+                    {{ cook.username }}
+                  </a>
+                  {% if user == cook %}
+                    <span class="badge bg-warning text-dark ms-1">(Me)</span>
+                  {% endif %}
+                </td>
+                <td>{{ cook.first_name }}</td>
+                <td>{{ cook.last_name }}</td>
+                <td>{{ cook.years_of_experience }} years</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">No cooks found.</p>
+    {% endif %}
+  </div>
+{% endblock %}

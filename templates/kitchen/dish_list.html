@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Dishes | Restaurant Kitchen Service{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 fw-bold mb-0">Dishes</h1>
+    <a href="{% url 'kitchen:dish-create' %}" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>Add Dish
+    </a>
+  </div>
+
+  <div class="card content-card p-4">
+    {% include "includes/search_form.html" %}
+    {% if dish_list %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Price</th>
+              <th class="text-end">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for dish in dish_list %}
+              <tr>
+                <td>{{ dish.id }}</td>
+                <td class="fw-medium">{{ dish.name }}</td>
+                <td>
+                  <span class="badge bg-light text-dark border">
+                    {{ dish.dish_type.name }}
+                  </span>
+                </td>
+                <td>${{ dish.price }}</td>
+                <td class="text-end">
+                  <a
+                    href="{% url 'kitchen:dish-detail' pk=dish.id %}"
+                    class="btn btn-outline-dark btn-sm"
+                  >
+                    Open
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">No dishes found.</p>
+    {% endif %}
+  </div>
+{% endblock %}

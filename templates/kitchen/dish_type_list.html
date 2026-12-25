@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Dish Types | Restaurant Kitchen Service{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 fw-bold mb-0">Dish Types</h1>
+    <a href="{% url 'kitchen:dish-type-create' %}" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>Add Dish Type
+    </a>
+  </div>
+
+  <div class="card content-card p-4">
+    {% include "includes/search_form.html" %}
+    {% if dish_type_list %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for dish_type in dish_type_list %}
+              <tr>
+                <td>{{ dish_type.id }}</td>
+                <td class="fw-medium">{{ dish_type.name }}</td>
+                <td class="text-end">
+                  <a
+                    href="{% url 'kitchen:dish-type-update' pk=dish_type.id %}"
+                    class="btn btn-outline-primary btn-sm"
+                  >
+                    Update
+                  </a>
+                  <a
+                    href="{% url 'kitchen:dish-type-delete' pk=dish_type.id %}"
+                    class="btn btn-outline-danger btn-sm"
+                  >
+                    Delete
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">No dish types found.</p>
+    {% endif %}
+  </div>
+{% endblock %}
