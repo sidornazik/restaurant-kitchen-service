@@ -1,6 +1,9 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import (
+    LoginRequiredMixin,
+    UserPassesTestMixin,
+)
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views import generic
@@ -18,6 +21,16 @@ from kitchen.models import Dish, DishType
 
 
 User = get_user_model()
+
+
+class CookOwnerOrStaffMixin(LoginRequiredMixin, UserPassesTestMixin):
+    """Allow access only to the account owner or staff members."""
+
+    def test_func(self):
+        return (
+            self.request.user.is_staff
+            or self.request.user == self.get_object()
+        )
 
 
 @login_required
@@ -174,12 +187,12 @@ class CookCreateView(LoginRequiredMixin, generic.CreateView):
     success_url = reverse_lazy("kitchen:cook-list")
 
 
-class CookExperienceUpdateView(LoginRequiredMixin, generic.UpdateView):
+class CookExperienceUpdateView(CookOwnerOrStaffMixin, generic.UpdateView):
     model = User
     form_class = CookExperienceUpdateForm
     success_url = reverse_lazy("kitchen:cook-list")
 
 
-class CookDeleteView(LoginRequiredMixin, generic.DeleteView):
+class CookDeleteView(CookOwnerOrStaffMixin, generic.DeleteView):
     model = User
     success_url = reverse_lazy("kitchen:cook-list")

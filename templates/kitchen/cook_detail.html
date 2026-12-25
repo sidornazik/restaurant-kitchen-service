@@ -15,20 +15,22 @@
           Experience: {{ cook.years_of_experience }} years
         </span>
       </div>
-      <div class="d-flex gap-2">
-        <a
-          href="{% url 'kitchen:cook-update' pk=cook.id %}"
-          class="btn btn-outline-primary btn-sm"
-        >
-          Update experience
-        </a>
-        <a
-          href="{% url 'kitchen:cook-delete' pk=cook.id %}"
-          class="btn btn-outline-danger btn-sm"
-        >
-          Delete
-        </a>
-      </div>
+      {% if user.is_staff or user.pk == cook.pk %}
+        <div class="d-flex gap-2">
+          <a
+            href="{% url 'kitchen:cook-update' pk=cook.id %}"
+            class="btn btn-outline-primary btn-sm"
+          >
+            Update experience
+          </a>
+          <a
+            href="{% url 'kitchen:cook-delete' pk=cook.id %}"
+            class="btn btn-outline-danger btn-sm"
+          >
+            Delete
+          </a>
+        </div>
+      {% endif %}
     </div>
   </div>
 

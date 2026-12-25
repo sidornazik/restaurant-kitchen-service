@@ -1,7 +1,13 @@
+from decimal import Decimal
+
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.urls import reverse
+
+MAX_YEARS_OF_EXPERIENCE = 70
+MIN_DISH_PRICE = Decimal("0.01")
 
 
 class DishType(models.Model):
@@ -15,7 +21,13 @@ class DishType(models.Model):
 
 
 class Cook(AbstractUser):
-    years_of_experience = models.PositiveIntegerField(default=0)
+    years_of_experience = models.PositiveIntegerField(
+        default=0,
+        validators=[
+            MinValueValidator(0),
+            MaxValueValidator(MAX_YEARS_OF_EXPERIENCE),
+        ],
+    )
 
     class Meta:
         verbose_name = "cook"
@@ -32,7 +44,11 @@ class Cook(AbstractUser):
 class Dish(models.Model):
     name = models.CharField(max_length=255)
     description = models.TextField()
-    price = models.DecimalField(max_digits=7, decimal_places=2)
+    price = models.DecimalField(
+        max_digits=7,
+        decimal_places=2,
+        validators=[MinValueValidator(MIN_DISH_PRICE)],
+    )
     dish_type = models.ForeignKey(
         DishType,
         on_delete=models.CASCADE,
