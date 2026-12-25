@@ -60,8 +60,11 @@
     </div>
   </div>
 
-  <div class="card content-card p-3 text-muted small">
-    You have visited this page <strong>{{ num_visits }}</strong>
-    time{{ num_visits|pluralize }}.
+<div class="card content-card p-3 text-muted small">
+    <p class="mb-0">
+      You have visited this page <strong>{{ num_visits }}</strong>
+      time{{ num_visits|pluralize }}.
+    </p>
   </div>
 {% endblock %}
+
