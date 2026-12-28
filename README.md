@@ -81,6 +81,6 @@ flake8 kitchen kitchen_service
 ```
 ## Live Demo
 
-- URL: https://restaurant-kitchen-service-jzrp.onrender.com/.onrender.com
+- URL: https://restaurant-kitchen-service-jzrp.onrender.com/
 - Demo login: `user`
 - Demo password: `user12345`
