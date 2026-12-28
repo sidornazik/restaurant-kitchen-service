@@ -79,3 +79,8 @@ Open `http://127.0.0.1:8000/` in your browser.
 python manage.py test
 flake8 kitchen kitchen_service
 ```
+## Live Demo
+
+- URL: https://restaurant-kitchen-service-jzrp.onrender.com/.onrender.com
+- Demo login: `user`
+- Demo password: `user12345`
