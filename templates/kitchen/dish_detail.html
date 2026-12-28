@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dish.name }} | Restaurant Kitchen Service{% endblock %}
+
+{% block content %}
+  <div class="card content-card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div>
+        <span class="badge bg-warning text-dark mb-2">
+          {{ dish.dish_type.name }}
+        </span>
+        <h1 class="h3 fw-bold mb-2">{{ dish.name }}</h1>
+        <p class="text-muted mb-3">{{ dish.description }}</p>
+        <p class="fs-5 fw-semibold mb-0">Price: ${{ dish.price }}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a
+          href="{% url 'kitchen:dish-update' pk=dish.id %}"
+          class="btn btn-outline-primary btn-sm"
+        >
+          Update
+        </a>
+        <a
+          href="{% url 'kitchen:dish-delete' pk=dish.id %}"
+          class="btn btn-outline-danger btn-sm"
+        >
+          Delete
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card content-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 fw-bold mb-0">Assigned Cooks</h2>
+      <form
+        method="post"
+        action="{% url 'kitchen:toggle-dish-assign' pk=dish.id %}"
+      >
+        {% csrf_token %}
+        {% if user in dish.cooks.all %}
+          <button type="submit" class="btn btn-outline-danger btn-sm">
+            Delete me from this dish
+          </button>
+        {% else %}
+          <button type="submit" class="btn btn-success btn-sm">
+            Assign me to this dish
+          </button>
+        {% endif %}
+      </form>
+    </div>
+
+    {% if dish.cooks.all %}
+      <ul class="list-group list-group-flush">
+        {% for cook in dish.cooks.all %}
+          <li
+            class="list-group-item d-flex justify-content-between align-items-center px-0"
+          >
+            <div>
+              <a
+                href="{% url 'kitchen:cook-detail' pk=cook.id %}"
+                class="fw-medium text-decoration-none"
+              >
+                {{ cook.username }}
+              </a>
+              <span class="text-muted ms-2">
+                {{ cook.first_name }} {{ cook.last_name }}
+              </span>
+            </div>
+            <span class="badge bg-light text-dark border">
+              {{ cook.years_of_experience }} yrs exp.
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted mb-0">No cooks assigned to this dish yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}
